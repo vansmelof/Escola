@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Cadastrar Novo Produto</h2>
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="id_nome" class="form-label">Nome:</label>
+        {{ form.nome }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_descricao" class="form-label">Descrição:</label>
+        {{ form.descricao }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_preco" class="form-label">Preço:</label>
+        {{ form.preco }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_validade" class="form-label">Validade:</label>
+        {{ form.validade }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+    <a href="{% url 'lista_produtos' %}" class="btn btn-secondary">Ver Produtos</a>
+</form>
+{% endblock %}
